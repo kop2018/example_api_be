@@ -7,21 +7,26 @@ export class AppController {
 
   @Post()
   getHello(@Body() data: any) {
-    return this.appService.getPrepare(data.fromAddress, data.instructions);
+    return this.appService.getPrepare(data.instructions);
   }
 
   @Post('quote')
   getQuote(@Body() data: any) {
-    return this.appService.getQuote(data.authorization, data.instructions, data.fromAddress);
+    return this.appService.getQuote(data.authorization, data.instructions);
   }
 
   @Post('build')
   build(@Body() data: any) {
-    return this.appService.buildInstructions(data.args);
+    return this.appService.buildInstructions();
   }
 
-  @Post('compose')
-  compose(@Body() data: any) {
-    return this.appService.composeInstructions(data);
+  @Post('execute')
+  execute(@Body() data: any) {
+    return this.appService.execute(data.data);
+  }
+
+  @Post('prepareAndBuild')
+  status(@Body() data: any) {
+    return this.appService.buildInstructionsMigrate();
   }
 }
